@@ -1,0 +1,21 @@
+export const config = {
+  developer: { name: "Sidhartha", fullName: "Sidhartha Singh", title: "Software Engineer", description: "Backend and systems engineer building dependable logistics platforms, integrations, and production workflows." },
+  social: { github: "sidhartthhhhh", email: "sidhartthhhhh712@gmail.com", location: "India" },
+  about: { title: "About Me", description: "I am a software engineer focused on backend systems, platform reliability, and practical product delivery. At Logistos, I work across shipment booking, carrier integrations, tracking, billing, NDR workflows, reporting, and cloud operations. I graduated in 2025 and care about simple architecture, observable systems, and fixes that solve the shared root cause." },
+  experiences: [
+    { position: "Software Engineer", company: "Logistos Pvt Ltd (established 2023)", period: "2025 - Present", location: "India", description: "Building logistics systems across booking, carrier integrations, tracking, billing, NDR workflows, reporting, and cloud operations.", responsibilities: ["Developing production APIs and workflows", "Integrating logistics carriers", "Improving tracking, billing, and NDR systems", "Operating and debugging cloud services"], technologies: ["Python", "Django", "PostgreSQL", "Celery", "AWS", "Redis"] },
+    { position: "Data Science Intern", company: "PCON Utilities Pvt. Ltd.", period: "Jun 2024 - May 2025", location: "India", description: "Built Python and SQL analytical pipelines and resolved data-quality issues with stakeholders.", responsibilities: ["Built data pipelines", "Analysed operational datasets", "Improved data quality", "Collaborated with stakeholders"], technologies: ["Python", "SQL", "Pandas", "Data Analysis"] },
+    { position: "Full Stack Developer Intern", company: "DevTown", period: "Oct 2023 - Dec 2023", location: "India", description: "Developed backend services and APIs, improved system performance, and debugged production-facing defects.", responsibilities: ["Developed APIs", "Implemented backend services", "Debugged application defects", "Improved performance"], technologies: ["JavaScript", "React", "Node.js", "REST APIs"] }
+  ],
+  projects: [
+    { id: 1, title: "Inventory Management", category: "Full-Stack System", technologies: "Django, Python, SQLite, RBAC", image: "/images/inventory.png", description: "Role-based inventory management for dependable stock and operational workflows.", link: "https://github.com/sidhartthhhhh/clean-inventory-management" },
+    { id: 2, title: "Real Estate Assistant", category: "Applied AI", technologies: "LLM, RAG, Python, Groq", image: "/images/RealEstate.png", description: "An AI assistant that answers real-estate questions using retrieval-augmented generation.", link: "https://github.com/sidhartthhhhh/Real-Estate" },
+    { id: 3, title: "LeetCode Judge", category: "Developer Platform", technologies: "Node.js, Docker, REST APIs", image: "/images/leetcode.png", description: "A containerised code judging platform with isolated execution and API-driven submissions.", link: "https://github.com/sidhartthhhhh/leet-code-judge" },
+    { id: 4, title: "URL Shortener", category: "Distributed Backend", technologies: "Go, Redis, High Availability", image: "/images/urlshortener.png", description: "A fast URL-shortening service designed around caching and scalable backend fundamentals.", link: "https://github.com/sidhartthhhhh/url-shortener" }
+  ],
+  contact: { email: "sidhartthhhhh712@gmail.com", github: "https://github.com/sidhartthhhhh", linkedin: "https://www.linkedin.com/in/sidhartthhhhh/", stackoverflow: "https://stackoverflow.com/users/21678074/sidhartthhhhh" },
+  skills: {
+    develop: { title: "BACKEND ENGINEER", description: "Reliable APIs, workflows & integrations", details: "Building maintainable backend systems, asynchronous workflows, carrier integrations, reporting pipelines, and production diagnostics.", tools: ["Python", "Django", "PostgreSQL", "Celery", "Redis", "REST APIs", "System Design"] },
+    design: { title: "PLATFORM DELIVERY", description: "Cloud infrastructure & end-to-end ownership", details: "Delivering operational software across cloud infrastructure, containers, monitoring, frontend integrations, and production support.", tools: ["AWS", "Docker", "JavaScript", "React", "Node.js", "Go", "Git"] }
+  }
+};
