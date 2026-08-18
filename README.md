@@ -27,7 +27,7 @@ Portfolio content is maintained in [`src/config.ts`](src/config.ts). Featured wo
 - LeetCode Judge
 - URL Shortener
 
-The `/play` route includes the original interactive chess experience and a portfolio chat customized with Sidhartha's verified professional details.
+The `/play` route includes the original interactive chess experience and a Gemini-powered portfolio chat customized with Sidhartha's verified professional details. Set `GOOGLE_API_KEY` in Vercel using a key from Google AI Studio.
 
 ## Stack
 

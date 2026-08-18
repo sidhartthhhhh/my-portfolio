@@ -1,37 +1,34 @@
 export default async function handler(req, res) {
-    if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Method not allowed' });
-    }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-    const { messages } = req.body;
-    const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) return res.status(500).json({ error: 'Missing Google API key' });
 
-    if (!apiKey) {
-        return res.status(500).json({ error: 'Server configuration error: Missing API Key' });
-    }
+  const messages = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  const systemInstruction = messages.find(({ role }) => role === 'system')?.content;
+  const contents = messages
+    .filter(({ role, content }) => role !== 'system' && content)
+    .map(({ role, content }) => ({ role: role === 'assistant' ? 'model' : 'user', parts: [{ text: content }] }));
 
-    try {
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                messages,
-                model: 'llama-3.3-70b-versatile'
-            })
-        });
+  if (!contents.length) return res.status(400).json({ error: 'No messages provided' });
 
-        const data = await response.json();
+  try {
+    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents,
+        ...(systemInstruction && { system_instruction: { parts: [{ text: systemInstruction }] } })
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || 'Gemini request failed');
 
-        if (!response.ok) {
-            throw new Error(data.error?.message || 'Failed to fetch from Groq');
-        }
-
-        return res.status(200).json(data);
-    } catch (error) {
-        console.error('Groq API Error:', error);
-        return res.status(500).json({ error: 'Internal Server Error', details: error.message });
-    }
+    const content = data.candidates?.[0]?.content?.parts?.map(({ text }) => text || '').join('').trim();
+    if (!content) throw new Error('Gemini returned no text');
+    return res.status(200).json({ choices: [{ message: { role: 'assistant', content } }] });
+  } catch (error) {
+    console.error('Gemini API error:', error);
+    return res.status(500).json({ error: 'Chat generation failed' });
+  }
 }
