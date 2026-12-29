@@ -6,7 +6,7 @@ const techStack = [
     ["Python", icon("python"), "https://python.org"],
     ["JavaScript", icon("javascript"), "https://developer.mozilla.org/docs/Web/JavaScript"],
     ["Go", icon("go"), "https://go.dev"],
-    ["Django", icon("django"), "https://djangoproject.com"],
+    ["Django", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg", "https://djangoproject.com"],
     ["React", icon("react"), "https://react.dev"],
     ["Node.js", icon("nodejs"), "https://nodejs.org"],
     ["PostgreSQL", icon("postgresql"), "https://postgresql.org"],
