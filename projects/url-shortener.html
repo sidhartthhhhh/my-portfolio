@@ -281,22 +281,22 @@
         <section class="mb-12">
             <h2>Technologies</h2>
             <div class="flex flex-wrap gap-2">
-                <span class="skill-badge">Go</span>
-                <span class="skill-badge">Redis</span>
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">Flask</span>
                 <span class="skill-badge">REST API</span>
-                <span class="skill-badge">Backend</span>
-                <span class="skill-badge">Scalability</span>
-                <span class="skill-badge">High Availability</span>
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">HTML</span>
+                <span class="skill-badge">Tailwind CSS</span>
                 </div>
         </section>
 
         <section class="mb-12">
   <h2>Implementation</h2>
   <p>
-    I developed both the frontend and backend of the URL Shortener. On the frontend, I used HTML, CSS, and JavaScript to build a clean UI with support for real-time feedback and link copying. For the backend, I implemented a Node.js + Express.js server that handles route logic, short URL generation, and redirection.
+    I developed both the frontend and backend of the URL Shortener. On the frontend, I used HTML, CSS, and JavaScript to build a clean UI with support for real-time feedback and link copying. For the backend, I implemented a Python Flask server that handles route logic, short URL generation, and redirection.
   </p>
   <p>
-    I chose a base62 encoding scheme (using alphanumeric characters) to generate compact short links. The project follows a simple RESTful design and maintains a mapping of original URLs to short codes in-memory (or could be extended to use a database). I also added error handling for invalid URLs and edge cases, ensuring robustness.
+    Each short link uses seven random letters and numbers, or a custom name chosen by the user. The project follows a simple RESTful design and maintains a mapping of original URLs to short codes in-memory (or could be extended to use a database). I also added error handling for invalid URLs and edge cases, ensuring robustness.
   </p>
   <img src="assets/urlss.png" alt="URL Shortener Screenshot 1" class="content-image">
 </section>
@@ -304,10 +304,10 @@
 <section class="mb-12">
   <h2>Challenges & Solutions</h2>
   <p>
-    One key challenge was ensuring the uniqueness of each short URL while keeping the implementation lightweight and collision-free. I solved this by using a counter-based system with base62 conversion, which avoids randomness and guarantees uniqueness without a database.
+    One key challenge was ensuring the uniqueness of each short URL while keeping the implementation lightweight and collision-free. I solved this by checking every new code against the existing ones and generating another if it is already taken.
   </p>
   <p>
-    Through this project, I strengthened my understanding of URL encoding/decoding, routing in Express.js, and the importance of simple but secure logic for public-facing services. I also practiced client-server integration and writing minimal yet maintainable code.
+    Through this project, I strengthened my understanding of routing in Flask, link expiry and the importance of simple but secure logic for public-facing services. I also practiced client-server integration and writing minimal yet maintainable code.
   </p>
 </section>
 
@@ -317,7 +317,7 @@
     The URL Shortener functions reliably in both local and hosted environments and achieved its goal of providing quick, clean, and copyable short links. It demonstrates the full lifecycle of a web tool — from input processing to output rendering with functional UX.
   </p>
   <p>
-    This project highlights my ability to build complete web applications from scratch, apply efficient algorithms (base62 encoding), and design user-friendly interfaces. It also reflects my focus on clean code, usability, and performance — crucial skills for a modern web developer.
+    This project highlights my ability to build complete web applications from scratch, handle expiry and custom names, and design user-friendly interfaces. It also reflects my focus on clean code, usability, and performance — crucial skills for a modern web developer.
   </p>
 </section>
 

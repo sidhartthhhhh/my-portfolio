@@ -40,7 +40,7 @@ const offlineReply = (question: string) => {
   if (text.includes('django')) return 'Yes. I use Django professionally for backend APIs, logistics workflows, carrier integrations, reporting, billing, and NDR systems at Logistos.';
   if (text.includes('logistos') || text.includes('work')) return 'I’m a Software Engineer at Logistos Pvt Ltd, working across shipment booking, carrier integrations, tracking, billing, NDR workflows, reporting, and cloud operations.';
   if (text.includes('skill') || text.includes('tech')) return 'My core stack includes Python, Django, PostgreSQL, Celery, Redis, AWS, Docker, JavaScript, React, Node.js, and Go.';
-  if (text.includes('project')) return 'My featured projects are an Inventory Management system, a Real Estate AI Assistant, a containerised LeetCode-style judge, and a Go/Redis URL shortener.';
+  if (text.includes('project')) return 'My featured projects are an Inventory Management system, a Real Estate AI Assistant, a containerised LeetCode-style judge, and a Python and Flask URL shortener.';
   if (text.includes('contact') || text.includes('email')) return 'You can reach me at sidhartthhhhh712@gmail.com.';
   return 'I can answer questions about Sidhartha’s work, experience, projects, and technical skills. For anything else, email sidhartthhhhh712@gmail.com.';
 };
