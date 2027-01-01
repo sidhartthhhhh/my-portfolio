@@ -7,6 +7,10 @@ import {
 } from "react";
 import Loading from "../components/Loading";
 
+// MainContainer only shows the 3D character above this width, and the loading
+// screen only finishes once the character has loaded.
+const hasCharacter = () => window.innerWidth > 1024;
+
 interface LoadingType {
   isLoading: boolean;
   setIsLoading: (state: boolean) => void;
@@ -16,11 +20,7 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 768) return false;
-    return true;
-  });
+  const [isLoading, setIsLoading] = useState(hasCharacter);
   const [loading, setLoading] = useState(0);
 
   const value = {
@@ -29,8 +29,8 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
     setLoading,
   };
   useEffect(() => {
-    // Auto-start animations on mobile since there's no 3D model
-    if (window.innerWidth <= 768) {
+    // Auto-start animations on phones and tablets since there's no 3D model
+    if (!hasCharacter()) {
       import("../components/utils/initialFX").then((module) => {
         if (module.initialFX) {
           setTimeout(() => {
