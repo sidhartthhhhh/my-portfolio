@@ -31,7 +31,7 @@ interface MoveHistory {
 }
 
 interface ChatMessage {
-  role: 'user' | 'assistant' | 'system';
+  role: 'user' | 'assistant';
   content: string;
 }
 
@@ -45,28 +45,9 @@ const offlineReply = (question: string) => {
   return 'I can answer questions about Sidhartha’s work, experience, projects, and technical skills. For anything else, email sidhartthhhhh712@gmail.com.';
 };
 
-// API key is now handled server-side in api/chat.js
-
-const SYSTEM_PROMPT = `You represent Sidhartha Singh on his portfolio website and answer visitors using only the verified professional details below.
-
-About Sidhartha Singh:
-- Location: India
-- Profession: Software Engineer focused on backend systems and platform delivery
-- Current company: Logistos Pvt Ltd (established 2023)
-- Work: shipment booking, carrier integrations, tracking, billing, NDR workflows, reporting, and cloud operations
-- Previous experience: Data Science Intern at PCON Utilities and Full Stack Developer Intern at DevTown
-- Core technologies: Python, Django, PostgreSQL, Celery, AWS, Docker, Redis, JavaScript, React, Node.js, and Go
-- Projects: Inventory Management, Real Estate Assistant, LeetCode Judge, and URL Shortener
-- Education: Graduated in 2025
-- Contact: sidhartthhhhh712@gmail.com
-
-Rules:
-1. Speak in first person as Sidhartha's portfolio representative
-2. Be friendly, concise, and professional
-3. If asked about work or projects, use only the verified details above
-4. If asked something not listed, say that detail has not been provided and direct the visitor to email Sidhartha
-5. Keep responses concise but helpful
-6. Never invent employers, dates, skills, achievements, personal facts, or metrics`;
+// The system prompt, API key and matching limits live in api/chat.js
+const MAX_CHAT_MESSAGES = 10;
+const MAX_CHAT_CHARS = 500;
 
 const Play = () => {
   const [game, setGame] = useState(new Chess());
@@ -236,14 +217,7 @@ const Play = () => {
     setIsTyping(true);
 
     try {
-      const messages = [
-        { role: 'system', content: SYSTEM_PROMPT },
-        ...chatMessages.filter(m => m.role !== 'system').map(m => ({
-          role: m.role,
-          content: m.content
-        })),
-        { role: 'user', content: chatInput }
-      ];
+      const messages = [...chatMessages, userMessage].slice(-MAX_CHAT_MESSAGES);
 
       const response = await fetch('/api/chat', {
         method: 'POST',
@@ -357,6 +331,7 @@ const Play = () => {
               type="text"
               className="chat-input"
               placeholder="Type a message..."
+              maxLength={MAX_CHAT_CHARS}
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               onKeyPress={handleKeyPress}
